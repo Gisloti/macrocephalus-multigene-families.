@@ -4,7 +4,7 @@ Workflow and scripts for the characterization of multigene families (5S rDNA, U1
 
 The workflow reconstructs the repetitive units directly from short reads, annotates the coding regions, validates unit organization with long reads (PacBio HiFi), measures intragenomic variation (SNPs) and draws track plots of the units.
 
-> Companion repository of the manuscript on genomic and cytogenomic characterization of repetitive multigene families in *A. macrocephalus*. **[CONFIRMAR: título final, revista e DOI]**
+> Companion repository of the manuscript on genomic and cytogenomic characterization of repetitive multigene families in *A. macrocephalus*. Organization and Chromosomal Location of rDNA and snDNA Multigene Families in Arhinolemur macrocephalus (Characiformes, Anostomidae) Revealed by Short Reads, HiFi Reads and FISH Mapping (MDPI-International Journal of Molecular Sciences)
 
 ---
 
@@ -58,8 +58,6 @@ The repeat-assembly strategy (steps 1–2) is adapted from Mann et al. (2024); t
 ---
 
 ## Repository structure
-
-**[CONFIRMAR: ajuste esta árvore à estrutura real do repositório.]**
 
 ```
 .
@@ -148,7 +146,7 @@ pip install matplotlib
 
 ## Running the workflow
 
-The commands below are the general form of each step. **[CONFIRMAR: substitua pelos comandos/scripts exatos usados no trabalho.]**
+The commands below are the general form of each step. 
 
 ### Step 1 — Trimming and subsampling
 
@@ -205,7 +203,7 @@ The final script expects these columns: `Name, Type, Minimum, Maximum, Length, C
 ccs subreads.bam hifi.bam --min-rq 0.99
 ```
 
-**[CONFIRMAR: parâmetros usados no pbccs]** — 127,679 HiFi reads were obtained from SRR27672905.
+ — 127,679 HiFi reads were obtained from SRR27672905.
 
 ### Step 6 — Validation of unit organization (BLAST)
 
@@ -214,12 +212,12 @@ makeblastdb -in monomers.fasta -dbtype nucl -out db_macro
 blastn -query genes.fa -db db_macro -outfmt 6 -out genes_vs_monomers.tsv
 ```
 
-BLAST hits are converted into a `features.tsv` (see [format](#featurestsv-optional-recommended)) with `blast_to_features.py` **[CONFIRMAR]**. Regions without a hit are treated as spacers.
+BLAST hits are converted into a `features.tsv` (see [format](#featurestsv-optional-recommended)) with `blast_to_features.py` . Regions without a hit are treated as spacers.
 
 ### Step 8 — Track plot of the units
 
 ```bash
-python3 scripts/plot_multigene_units.py --features data/features.tsv -o figuras/   # [CONFIRMAR]
+python3 scripts/plot_multigene_units.py --features data/features.tsv -o figuras/
 ```
 
 ---
@@ -305,17 +303,6 @@ python3 scripts/plot_snps_units.py data/snps/*.tsv \
 
 Colors: 5S (green), U1 (pink), U2 (red), U4 (magenta), U5 (black), U6 (yellow-green), 45S rRNA genes (red); SNPs are black ticks.
 
----
-
-## Troubleshooting
-
-- **`nao consegui descobrir a unidade de <file>`** — the file name does not contain `5s1`, `5s2`, `u1`, `u2`, `u4`... Use `--snp UNIT=file.tsv`.
-- **`<unit> existe em varias especies`** — `features.tsv` contains more than one species for that unit; add `--species`.
-- **Unit length looks too short** — no `features.tsv`/`--length` given; the script falls back to the largest coordinate seen.
-- **SNPs missing from the plot** — they have no `Variant Frequency`, are below `--min_freq`, or are not SNPs (use `--all_polymorphisms`).
-- **Figure shows no window** — expected: the script uses the non-interactive `Agg` backend and only writes files.
-
----
 
 
 ## License
